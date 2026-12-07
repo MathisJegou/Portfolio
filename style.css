@@ -104,12 +104,11 @@ img{ max-width:100%; }
 
 /* PROJECTS */
 .project{
-  display:grid; grid-template-columns:340px 1fr; gap:22px;
+  display:flex; flex-direction:column; gap:16px;
   border:1px solid var(--border); border-radius:16px; background:var(--panel);
   padding:16px; margin-bottom:18px; overflow:hidden;
 }
-.project.no-media{ grid-template-columns:1fr; }
-.project-media img{ width:100%; aspect-ratio:4/3; object-fit:cover; border-radius:12px; display:block; }
+.project-media img{ width:100%; aspect-ratio:16/9; object-fit:cover; border-radius:12px; display:block; }
 .project h3{ margin:0 0 4px; font-size:1.2rem; }
 .project ul{ margin:8px 0 0; padding-left:18px; }
 .project li{ margin-bottom:6px; }
@@ -120,6 +119,5 @@ img{ max-width:100%; }
 
 @media (max-width:800px){
   .two-col{ grid-template-columns:1fr; }
-  .project{ grid-template-columns:1fr; }
   .nav{ flex-direction:column; align-items:flex-start; }
 }
