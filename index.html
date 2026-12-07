@@ -176,6 +176,32 @@ Mechatronics engineering student working on robotic and autonomous systems, from
   </div>
 </article>
 
+<!-- Custom PCB -->
+<article class="project">
+  <div class="project-body">
+    <div class="project-top">
+      <h3>Custom Power &amp; IMU PCB — Autonomous Vehicle</h3>
+      <span class="tag">Power Electronics</span>
+    </div>
+
+    <h4 class="project-subtitle">Process</h4>
+    <ul class="process-list">
+      <li>Identified a power issue on the 1:10 autonomous vehicle: the LiDAR was disconnecting from the Raspberry Pi during tests because of insufficient supply current.</li>
+      <li>Designed a custom board in KiCad: battery input with XT60 connector, 5&nbsp;A fuse, P-MOSFET and switch, a 5&nbsp;V buck converter (XL4015) feeding USB-C and USB-A outputs, a 3.3&nbsp;V LDO, and an ICM-42688-P IMU on I2C.</li>
+      <li>Soldered the board and validated it on the bench with an oscilloscope, measuring the 5&nbsp;V rail ripple and its behavior when the Raspberry Pi is plugged in.</li>
+      <li>Debugged a 0.5&nbsp;V drop on the 5&nbsp;V rail by adjusting the feedback divider resistor to raise the output voltage and adding filtering capacitors, which stabilized the supply.</li>
+    </ul>
+
+    <h4 class="project-subtitle">Tools &amp; Skills</h4>
+    <ul class="skills-list">
+      <li><b>PCB Design:</b> KiCad (schematic, layout)</li>
+      <li><b>Power Electronics:</b> buck converter, input protection, LDO, filtering</li>
+      <li><b>Embedded Systems:</b> I2C IMU, Arduino and Raspberry Pi integration</li>
+      <li><b>Hardware Debugging:</b> soldering, oscilloscope measurements</li>
+    </ul>
+  </div>
+</article>
+
 <!-- Robot Arm -->
 <article class="project">
   <div class="project-media">
