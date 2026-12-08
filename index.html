@@ -27,7 +27,7 @@
           <div class="dropdown-menu">
             <a href="#AWAKE">AWAKE Challenge vehicle</a>
             <a href="#PCB">Custom power &amp; IMU PCB</a>
-            <a href="#Robot-Arm">4-axis robot arm (5 kg)</a>
+            <a href="#Robot-Arm">Robot arm (5 kg, teach-and-replay)</a>
             <a href="#Catamaran">Autonomous catamaran</a>
             <a href="#STM32">STM32 robotic car</a>
             <a href="#System-Engineering">Urban delivery concept</a>
@@ -73,7 +73,7 @@
     <!-- IMAGE STRIP -->
     <section class="strip container" aria-label="Project previews">
       <a href="#AWAKE"><img src="assets/projects/awake.jpg" alt="AWAKE Challenge autonomous vehicle" loading="lazy" /></a>
-      <a href="#Robot-Arm"><img src="assets/projects/robot-arm.jpg" alt="4-axis robot arm prototype" loading="lazy" /></a>
+      <a href="#Robot-Arm"><img src="assets/projects/robot-arm.jpg" alt="Robot arm prototype" loading="lazy" /></a>
       <a href="#STM32"><img src="assets/projects/stm32.jpg" alt="STM32 robotic car" loading="lazy" /></a>
       <a href="#Arm-Axis"><img src="assets/projects/robot-arm-axis.jpg" alt="Robot arm axis designed in TopSolid" loading="lazy" /></a>
       <a href="#Overhead-Crane"><img src="assets/projects/overhead-crane.jpg" alt="Overhead crane project" loading="lazy" /></a>
@@ -211,7 +211,8 @@
       </article>
 
       <!-- PCB -->
-      <article class="project no-media" id="PCB">
+      <article class="project" id="PCB">
+        <div class="project-media"><img src="assets/projects/pcb.jpg" alt="Assembled custom power and IMU PCB (PCB_PSCAR_V1) with XT60 input, fuse, switch, USB-C and USB-A outputs" loading="lazy" /></div>
         <div class="project-body">
           <h3>Custom Power &amp; IMU PCB — Autonomous Vehicle</h3>
           <p class="meta">Power electronics · KiCad, XL4015 buck converter, ICM-42688-P IMU, oscilloscope</p>
@@ -227,15 +228,18 @@
 
       <!-- Robot arm -->
       <article class="project" id="Robot-Arm">
-        <div class="project-media"><img src="assets/projects/robot-arm.jpg" alt="4-axis robot arm prototype" loading="lazy" /></div>
+        <div class="project-media"><img src="assets/projects/robot-arm.jpg" alt="4-axis robot arm prototype with its stepper motors, drivers and Arduino on the bench" loading="lazy" /></div>
         <div class="project-body">
-          <h3>4-Axis Robot Arm — 5 kg Payload Prototype</h3>
-          <p class="meta">Personal project · SolidWorks, Arduino, stepper drivers, 3D printing</p>
+          <h3>Robot Arm — 5 kg Payload, Teach-and-Replay Control</h3>
+          <p class="meta">Personal project · Work in progress · SolidWorks, Arduino (C++), stepper drivers, planetary gearbox, 3D printing</p>
           <ul>
-            <li>Defined system requirements and sized joints to support a <b>5 kg</b> payload at <b>0.40 m</b> reach (torque + safety margin), targeting 90° rotation in 1 s.</li>
-            <li>Selected actuators and drivers based on required torque/speed and integration constraints.</li>
-            <li>Designed the mechanical structure in <b>SolidWorks</b> and manufactured the prototype using <b>3D printing</b>.</li>
-            <li>Implemented stepper motor control on <b>Arduino</b> with digital drivers to validate motion and repeatability.</li>
+            <li>Defined system requirements: a <b>5 kg</b> payload at <b>0.40 m</b> reach, rotating <b>90° in 1 s</b>.</li>
+            <li>Sized the motors from torque and speed calculations with a safety factor, giving output torques after reduction of <b>26.4 N·m</b> (joint 1) and <b>7.9 N·m</b> (joint 2).</li>
+            <li>Sized the planetary gearboxes (<b>15:1</b> reduction ratio) and selected drivers matching the motor requirements.</li>
+            <li>Designed the full mechanical structure in <b>SolidWorks</b> and 3D-printed it: PETG for mechanical parts, PLA for support parts, all mounted on a wooden base.</li>
+            <li>Wrote the <b>Arduino</b> code: manual control of the joints with two <b>potentiometers</b>, and a <b>teach-and-replay mode</b> that records positions with a key press and replays the sequence with a single button.</li>
+            <li>Tested and validated both rotational joints.</li>
+            <li><b>Next:</b> designing and integrating the gripper, and writing inverse kinematics code to control the arm in Cartesian space.</li>
           </ul>
         </div>
       </article>
